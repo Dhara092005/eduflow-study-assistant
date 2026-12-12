@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sample-bio",
+    "name": "Biology - The world inside a cell",
+    "type": "Sample PDF",
+    "revision": 2,
+    "pdfUrl": "/samples/cell-biology.pdf",
+    "pages": [
+      "/samples/cell-biology-1.png"
+    ],
+    "pageCount": 1,
+    "text": "The world inside a cell\n\nA clear introduction to cell structures and the jobs they do.\n\nCells and their boundaries\n\nCells are the basic structural and functional units of living organisms. A unicellular organism performs its life processes in one cell, while a multicellular organism has many cells that can specialize in different tasks. The cell membrane is a selectively permeable boundary that controls the movement of substances into and out of a cell. In plant cells, a cell wall outside the membrane provides additional structural support and protection.\n\nInstructions, energy and transport\n\nThe nucleus contains most of a eukaryotic cell's genetic material, called DNA. Genes carry instructions used to make proteins. Ribosomes build proteins by translating the information carried in messenger RNA. Mitochondria produce most of the ATP used by many eukaryotic cells during aerobic cellular respiration. ATP transfers chemical energy to processes such as active transport, movement and the synthesis of molecules. The rough endoplasmic reticulum has attached ribosomes and helps produce proteins for secretion or membranes. The Golgi apparatus modifies, sorts and packages many of these proteins for delivery to their destinations.\n\nPlant cells and useful comparisons\n\nChloroplasts in photosynthetic plant cells convert light energy into chemical energy during photosynthesis. A large central vacuole stores water and dissolved substances; its pressure helps keep many plant cells firm. Plant and animal cells both have cell membranes, nuclei, mitochondria and ribosomes. A cell wall and chloroplasts are characteristic of plant cells, although not every plant cell contains chloroplasts.\n\nKeep this idea\n\nFollow one protein: DNA instructions are copied into RNA, ribosomes build the protein, and the endoplasmic reticulum and Golgi help process and deliver it.\n\nPause and recall\n\n- What is the difference between the cell membrane and the cell wall?\n\n- How do ribosomes and mitochondria support different cellular needs?\n\n- Which structures help explain the differences between plant and animal cells?"
+  },
+  {
+    "id": "sample-physics",
+    "name": "Physics - Motion and Newton's laws",
+    "type": "Sample PDF",
+    "revision": 2,
+    "pdfUrl": "/samples/newtons-laws.pdf",
+    "pages": [
+      "/samples/newtons-laws-1.png"
+    ],
+    "pageCount": 1,
+    "text": "Motion and Newton's laws\n\nUnderstand forces, acceleration and the relationships behind motion.\n\nDescribe the motion first\n\nDisplacement describes the change in position of an object and includes direction. Velocity is the rate of change of displacement with time. Acceleration is the rate of change of velocity with time; an object can accelerate by changing speed, direction, or both. A force is an interaction that can change an object's motion. The net force is the vector sum of all the external forces acting on the object. Balanced forces produce zero net force, even when several individual forces are present.\n\nThree laws, one connected picture\n\nNewton's first law states that an object remains at rest or moves with constant velocity unless a nonzero net external force acts on it. Inertia is an object's resistance to a change in its velocity. Newton's second law relates net force, mass and acceleration: F = ma for constant mass. Acceleration points in the direction of the net force. For the same mass, doubling the net force doubles the acceleration. Newton's third law states that two interacting objects exert forces on each other that are equal in magnitude and opposite in direction. These forces act on different objects, so they do not cancel in the force diagram for a single object.\n\nApply the ideas\n\nIf a 2 kg cart experiences a net force of 6 N, its acceleration is 3 m/s squared because a = F/m. If friction reduces the net force to 4 N, the same cart accelerates at 2 m/s squared. Momentum equals mass multiplied by velocity. The total momentum of an isolated system remains constant when no net external force acts on it. Friction opposes relative sliding or the tendency to slide between surfaces.\n\nKeep this idea\n\nDraw a force diagram for one object. Add forces with their directions, find the net force, and then use F = ma. Equal and opposite third-law forces belong to different objects.\n\nPause and recall\n\n- Can an object move when the net force on it is zero?\n\n- What happens to acceleration if mass doubles while net force stays the same?\n\n- Why do action-reaction forces not cancel on a single-object force diagram?"
+  },
+  {
+    "id": "sample-study",
+    "name": "Learning how to learn",
+    "type": "Sample PDF",
+    "revision": 2,
+    "pdfUrl": "/samples/learning-how-to-learn.pdf",
+    "pages": [
+      "/samples/learning-how-to-learn-1.png"
+    ],
+    "pageCount": 1,
+    "text": "Learning how to learn\n\nA practical guide to recall, spaced review and deliberate practice.\n\nRetrieve, then check\n\nActive recall means retrieving information from memory before looking at the source. After reading a short section, close the document and explain its main idea in your own words. Then reopen the source to check accuracy and fill gaps. Practice testing gives you evidence about what you can retrieve. A wrong answer can identify a useful revision target. Review the explanation, correct your reasoning, and attempt a similar question later.\n\nSpace and connect your practice\n\nSpaced repetition distributes review across separate study sessions rather than concentrating every repetition in one sitting. Review a new concept again after a delay and adjust the interval to match how well you can retrieve it. Interleaving mixes related topics or problem types during practice. Choosing which method fits a problem can help develop discrimination between approaches. Begin with enough focused practice to understand each method before mixing them. Elaborative questioning connects a new idea with existing knowledge by asking how and why it works. Simple explanations can expose gaps: if you cannot explain a term without repeating the definition, revisit a concrete example.\n\nBuild a manageable routine\n\nSet a clear learning objective before starting, such as explaining three cell structures or solving two force problems. A specific objective makes it easier to choose a task and judge what progress looks like. Try a short cycle: read one section, write notes from memory, answer a few questions, and revisit difficult items later. Take breaks when attention fades and adjust the length of sessions to the task and your needs.\n\nKeep this idea\n\nUse notes to organize ideas, quizzes to reveal gaps, and flashcards to practise recall. Check answers against the source rather than relying on how familiar a topic feels.\n\nPause and recall\n\n- How does active recall differ from rereading?\n\n- Why might you revisit a difficult card sooner than an easy one?\n\n- What specific learning objective could guide your next study session?"
+  }
+]
