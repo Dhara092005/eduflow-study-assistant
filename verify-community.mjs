@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFile,readdir} from 'node:fs/promises';
+import worker from './dist/server/index.js';
+const sql=new DatabaseSync(':memory:');
+for(const name of (await readdir('drizzle')).filter(n=>n.endsWith('.sql')).sort())sql.exec(await readFile('drizzle/'+name,'utf8'));
+const prepared=(query,params=[])=>({bind(...values){return prepared(query,values)},async all(){return {results:sql.prepare(query).all(...params)}},async first(){return sql.prepare(query).get(...params)||null},async run(){return sql.prepare(query).run(...params)}});
+const DB={prepare:prepared,async batch(statements){sql.exec('BEGIN');try{const result=[];for(const statement of statements)result.push(await statement.run());sql.exec('COMMIT');return result}catch(e){sql.exec('ROLLBACK');throw e}}};
+const origin='https://eduflow.test';
+function req(path='',method='GET',data,user='member-1',sameOrigin=true){return new Request(origin+'/api/community'+path,{method,headers:{...(user?{'oai-authenticated-user-id':user,'oai-authenticated-user-full-name':'Study Tester'}:{}),'Content-Type':'application/json',Origin:sameOrigin?origin:'https://other.test'},...(data?{body:JSON.stringify(data)}:{})})}
+assert.equal((await worker.fetch(req('', 'GET',null,''),{DB})).status,401);
+assert.equal((await worker.fetch(req(),{})).status,503);
+assert.equal((await worker.fetch(req('','POST',{title:'Question',body:'Test question'},'member-1',false),{DB})).status,403);
+assert.equal((await worker.fetch(req('','POST',{title:'x',body:'Valid body'},'member-1'),{DB})).status,400);
+let response=await worker.fetch(req('','POST',{title:'How does spaced practice help?',body:'A test discussion with a quote: " and markup <script>alert(1)</script>',topic:'Study tips'}),{DB});
+assert.equal(response.status,201);const {id}=await response.json();
+response=await worker.fetch(req(),{DB});let {posts}=await response.json();assert.equal(posts.length,1);assert.equal(posts[0].own,true);assert.equal(posts[0].reply_count,0);assert.equal(posts[0].author_id,undefined);
+response=await worker.fetch(req('','GET',null,'member-2'),{DB});assert.equal((await response.json()).posts[0].own,false);
+assert.equal((await worker.fetch(req('','DELETE',{id},'member-2'),{DB})).status,403);
+response=await worker.fetch(req('/replies','POST',{post_id:id,body:'Try recalling ideas before rereading.'},'member-2'),{DB});assert.equal(response.status,201);
+response=await worker.fetch(req('/replies?post_id='+id),{DB});const {replies}=await response.json();assert.equal(replies.length,1);assert.match(replies[0].body,/recalling/);
+response=await worker.fetch(req(),{DB});assert.equal((await response.json()).posts[0].reply_count,1);
+assert.equal((await worker.fetch(req('/replies','POST',{post_id:'missing',body:'Reply to nothing'}),{DB})).status,404);
+assert.equal((await worker.fetch(req('','DELETE',{id}),{DB})).status,200);
+assert.equal(sql.prepare('SELECT count(*) AS n FROM community_replies').get().n,0);
+assert.equal((await (await worker.fetch(req(),{DB})).json()).posts.length,0);
+console.log('Verified Community: SQL migrations, persistent discussions/replies, authentication, same-origin writes, validation, author privacy, own-post removal and reply cleanup.');
+sql.close();

@@ -1,0 +1,3 @@
+import http from 'node:http';
+import worker from './dist/server/index.js';
+http.createServer(async(req,res)=>{try {const request=new Request('http://localhost:4173'+req.url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:await new Promise(r=>{let b='';req.on('data',x=>b+=x);req.on('end',()=>r(b))})}:{})});const response=await worker.fetch(request,{});res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch(e){res.writeHead(500);res.end('Preview error')}}).listen(4173,'127.0.0.1',()=>console.log('Local: http://localhost:4173'));
