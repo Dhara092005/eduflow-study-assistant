@@ -1,0 +1,1 @@
+CREATE TABLE account_workspaces (user_id TEXT PRIMARY KEY, revision INTEGER NOT NULL DEFAULT 0, metadata_json TEXT NOT NULL DEFAULT '{}', write_token TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL);

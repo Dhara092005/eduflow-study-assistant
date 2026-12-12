@@ -1,0 +1,1 @@
+CREATE TABLE account_files (user_id TEXT NOT NULL, document_id TEXT NOT NULL, object_key TEXT NOT NULL, filename TEXT NOT NULL, size_bytes INTEGER NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(user_id, document_id));
